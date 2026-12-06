@@ -49,10 +49,10 @@ service never receives or hashes an address, a token or a header.
 | --- | --- |
 | `answer` | The answer, in the language of the question. |
 | `sources` | Provisions the answer rests on. **Always render these.** An answer without its citation cannot be checked, and an unverifiable legal answer is not usable. |
-| `fallback` | `true` when nothing relevant was retrieved. The `answer` is then a refusal, not information. |
+| `fallback` | `true` when the service found no source to answer from. The `answer` is then a refusal, not information. |
 | `language` | Detected language of the question (ISO 639-1). |
-| `domain` | Routed domain, e.g. `legal`, `tenancy`, `healthcare`. `unknown` means no domain filter was applied. |
-| `cached` | `true` when served from a curated or runtime cache. |
+| `domain` | Legal domain of the question, e.g. `legal`, `tenancy`, `healthcare`. `unknown` means the question was not placed in a domain. |
+| `cached` | `true` when the answer was served from a stored answer. |
 | `evidence_tip` | Guidance on preserving evidence, or `null`. See below. |
 | `remedies` | Fixed, cited remedies when the question names a violation, or `null`. See below. |
 | `standing` | Reassurance accompanying a remedy, or `null`. |
@@ -85,8 +85,8 @@ A `remedies` entry looks like:
 `notes.applicability`, when present, means the rule holds only in those states.
 Render it, or a reader elsewhere will take it for the national position.
 
-**Errors.** `422` the query was empty or too long · `502` the model returned
-something invalid · `503` a dependency is unavailable · `504` the model timed out.
+**Errors.** `422` the query was empty or too long · `502` no valid answer could be
+produced · `503` a dependency is unavailable · `504` the answer took too long.
 
 ---
 
@@ -107,17 +107,16 @@ Frames, in order:
 
 The stream ends with `data: [DONE]`.
 
-**The `final` frame replaces what was streamed.** The service validates the whole
-answer once assembled and may rewrite it. A client that keeps the streamed text
+**The `final` frame replaces what was streamed.** The service checks the whole
+answer once it is complete and may replace it. A client that keeps the streamed text
 instead will sometimes show text the service rejected.
 
 ---
 
 ## `GET /rights_remedies`
 
-What to do when an authority oversteps. Fixed text — no model is called, the
-response is identical between calls, and it stays available when generation is
-degraded.
+What to do when an authority oversteps. Fixed text: the response is identical
+between calls, and it stays available when the rest of the service is degraded.
 
 | Query param | |
 | --- | --- |
@@ -128,7 +127,7 @@ Returns `remedies`, `count`, `standing`, `language`, `uncited_routes` and
 `disclaimer`.
 
 `uncited_routes` names real routes carried *without* a citation because the Act
-governing them is not indexed. It is published so the omission stays visible.
+governing them is not yet loaded. It is published so the omission stays visible.
 
 ### `GET /rights_remedies/{key}`
 
@@ -150,9 +149,8 @@ generated.
 
 ## `GET /cached_questions`
 
-Questions answered instantly from a curated cache, for one-tap shortcuts. The
-list is deliberately short: a curated answer bypasses retrieval entirely, so only
-verified ones are included.
+Questions with stored, checked answers that are returned at once, for one-tap
+shortcuts. The list is deliberately short: only verified answers are included.
 
 ## `GET /recording_guidance`
 
@@ -161,14 +159,16 @@ What may lawfully be recorded in common situations, split `statutory` /
 
 ## `GET /corpus_version`
 
-Fingerprint of the indexed corpus, for cache invalidation.
+Fingerprint of the legal corpus version, for cache invalidation.
 
 ```json
-{ "available": true, "version": "…", "generated_at": "…",
-  "chunk_count": 4002, "embedding_model": "…", "sources": { "…": "…" } }
+{ "available": true, "version": "…", "generated_at": "…", "sources": { "…": "…" } }
 ```
 
-Returns `available: false` rather than an error when nothing is indexed yet — the
+A client should use `version` for cache invalidation. Any other field in the
+response is informational and not part of this contract.
+
+Returns `available: false` rather than an error when no corpus is loaded yet: the
 service is up, it simply has no corpus, and a client should tell those apart.
 
 ## `POST /feedback`
@@ -177,7 +177,7 @@ A citizen's verdict on one answer, keyed by `query_id`.
 
 ## `GET /health`
 
-Liveness. Touches neither corpus nor model.
+Liveness. Does not depend on the corpus or on answer generation.
 
 ## `GET /pilot_status`
 
@@ -203,5 +203,5 @@ nothing else; no audio is retained.
 
 1. **Always show the citations.** The whole design assumes the reader can check
    the answer against the provision.
-2. **Never present `practical` as `statutory`.** They are separated at every
-   layer of the service; a client that merges them undoes that.
+2. **Never present `practical` as `statutory`.** The service keeps them
+   separate; a client that merges them undoes that.

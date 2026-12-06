@@ -100,7 +100,7 @@ export default function ChatMessage({ message, language, onRetry }) {
 
         {/* Safety first. Above the answer, not inside it: someone in danger must
             read 'call 112' before they read how to write to a Superintendent. The
-            text comes from the card, never from the model. */}
+            text is fixed, not composed per question. */}
         {proceduralGuide?.safety_note ? (
           <p role="alert" className="mb-3 rounded border-2 border-error/40 bg-error/10 px-3 py-2 font-semibold" lang={language}>
             🆘 {proceduralGuide.safety_note}
@@ -128,7 +128,7 @@ export default function ChatMessage({ message, language, onRetry }) {
           </div>
         ) : null}
 
-        {/* Fixed, cited, and model-free. Placed above the evidence block because
+        {/* Fixed and cited. Placed above the evidence block because
             when both appear the question described something happening now, and
             the forum to go to matters before how to preserve proof of it. */}
         {!error && !streaming ? (

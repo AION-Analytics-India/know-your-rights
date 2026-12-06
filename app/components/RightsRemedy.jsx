@@ -4,10 +4,8 @@ import { t } from '../lib/i18n';
 /**
  * What to do when an authority oversteps — fixed text, not a generated answer.
  *
- * This block comes from the backend's rules index, so unlike the prose above it
- * no model wrote it: it is byte-identical between calls and cannot drift with a
- * sampling temperature. That is the whole reason it is shown *beside* the answer
- * rather than folded into it.
+ * This block is fixed text: it is identical between calls. That is the reason
+ * it is shown *beside* the answer rather than folded into it.
  *
  * It keeps the same two-column discipline as `EvidenceGuidance`, and for the
  * same reason: `statutory` lines cite a provision that exists in the corpus and

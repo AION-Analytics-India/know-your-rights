@@ -8,8 +8,8 @@ import { quickReplies, t, travellerReplies } from '../lib/i18n';
  * ask, or is not confident writing. Each tile sends a complete, well-formed
  * question in the chosen language.
  *
- * `instant` holds questions the backend answers straight from its curated
- * cache — no retrieval, no model, no wait. They are shown separately and first,
+ * `instant` holds questions the service answers at once from stored, checked
+ * answers. They are shown separately and first,
  * because "this one is immediate" is worth knowing before you tap. The list is
  * short by design: only answers that are fixed and verified are curated.
  */

@@ -3,6 +3,22 @@
 Changes to this repository. This file starts on 21 October 2026; earlier changes
 are in the commit history.
 
+## 2026-12-06
+
+### Documentation
+- `README.md` and `llms.txt` no longer call the method "proprietary and patent-pending". The product page on
+  aionanalytics.in makes no patent statement, so this repository makes none.
+- `README.md` and `llms.txt` no longer publish evaluation percentages. There is no public record of those results
+  to link to.
+- `README.md`, `llms.txt`, `docs/api.md` and comments in four app components no longer describe how the service
+  produces its answers. The API contract, its field names and the app's behaviour are unchanged.
+- `docs/api.md`, `GET /corpus_version`: the example shows only the fields a client needs; other fields are marked
+  informational.
+- Coverage now points to the twelve legal domains listed on the product page.
+- `README.md` and `llms.txt` state what the licence covers: the client application, the API contract and the
+  documentation in this repository, not the hosted service, the processing of the legal corpus or the method.
+  `LICENSE` is unchanged.
+
 ## 2026-10-25
 
 ### Fixed

@@ -72,10 +72,10 @@ Everything below exists to avoid both.
 
 ## Coverage
 
-Central law across arrest and police procedure, tenancy and property, healthcare
-and patient rights, consumer and banking grievances, identity documents, education,
-social justice, and gambling. State-specific material where it has been sourced —
-currently Gujarat in the greatest depth.
+Twelve legal domains, as listed on the
+[product page](https://aionanalytics.in/models/know-your-rights). Coverage within
+each domain is partial and expanding. State-specific material is included where it
+has been sourced, currently Gujarat in the greatest depth.
 
 ## Privacy
 
@@ -120,33 +120,17 @@ once the speech licence and native-speaker review are complete.
 
 ## Quality
 
-Measured against a 208-question evaluation set spanning all three languages and
-every supported domain.
-
-| Property | Result |
-| --- | --- |
-| Declines questions it should decline | **100%** (34 / 34) |
-| Numbers quoted correctly (fines, deadlines, limits) | **100%** |
-| Answers citing the correct provision | 97.6% |
-| Language identified correctly | 99.5% |
-| Overall pass rate | 93.8% |
-
-The two properties that matter most for a legal service — **refusing what it
-cannot answer** and **never quoting a number wrong** — are both at 100%.
-
-**Read these numbers with two caveats, because they are the honest ones.** They
-were measured before the most recent corpus expansion and have not yet been
-re-run. And they cannot see a particular failure that matters: an answer can cite
-the correct section, quote every number correctly, and still be poorly worded or
-wrong in its conclusion — in Hindi and Gujarati especially. Native-speaker review
-is the only thing that catches that, and it is in progress rather than finished.
-This is why advocate validation gates release and a scorecard does not.
+No quality figures are published in this repository. The pilot exists to find
+what the service gets wrong. An answer can cite the correct section and still be
+poorly worded or wrong in its conclusion, in Hindi and Gujarati especially.
+Native-speaker review is the check for that, and it is in progress rather than
+finished. This is why review by practising advocates gates release.
 
 ## Repository contents
 
 This repository carries the **client application, the API contract and the public
-documentation**. The retrieval and answer-generation implementation is not
-included and is not public.
+documentation**. The service that produces the answers is not included and is
+not public.
 
 ```
 app/     the progressive web app (Next.js)
@@ -220,9 +204,11 @@ them, and an issue is public.
 
 ## Licence and use
 
-See [`LICENSE`](LICENSE). The client and documentation are published so the
-service can be evaluated and integrated; the underlying method is proprietary and
-patent-pending.
+See [`LICENSE`](LICENSE). The licence covers only what is in this repository: the
+client application, the API contract and the public documentation, published so
+the service can be evaluated and integrated. It does not cover the hosted Know
+Your Rights service, the processing of the legal corpus or the method by which
+answers are produced, and no licence to any of those is granted.
 
 ---
 

@@ -1,11 +1,8 @@
 /**
  * "Keep this proof" — the Paper Trail Doctrine, rendered under a procedural answer.
  *
- * This block is **built by the backend, not written by the model**. See
- * `docs/PAPER_TRAIL_DOCTRINE.md`: a model asked to invent a documentation
- * checklist invents a plausible one, and a citizen who follows a
- * plausible-but-wrong checklist ends up with no usable record — which is the
- * exact failure this whole layer exists to prevent.
+ * This block is fixed text, not composed per question: a citizen who follows a
+ * plausible-but-wrong checklist ends up with no usable record.
  *
  * It is open by default, unlike the evidence block. The acknowledgement line is
  * the single most consequential sentence in the product, and burying it behind a
